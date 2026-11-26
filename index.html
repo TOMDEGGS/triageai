@@ -1,188 +1,102 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TriageAI — Nigeria Edition</title>
-<meta name="description" content="TriageAI Nigeria Edition - offline triage support. Not a diagnosis.">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TriageAI</title>
 <style>
-*{box-sizing:border-box}html{font-size:18px}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f172a;line-height:1.5}.wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;display:flex;flex-direction:column}.top{background:#0b5c4a;color:#fff;padding:16px}.top h1{margin:0;font-size:24px}.top p{margin:6px 0 0;font-size:18px}.badge{display:inline-block;background:#facc15;color:#111;padding:4px 10px;border-radius:999px;font-weight:800;font-size:15px;margin-top:8px}.privacy{background:#e6fffa;border-bottom:3px solid #0b5c4a;padding:10px 16px;font-size:16px;font-weight:700}.main{padding:16px;flex:1}.card{border:2px solid #0f172a;border-radius:16px;padding:16px}.h2{font-size:22px;margin:0 0 8px}.p{font-size:18px;margin:8px 0}button{width:100%;min-height:48px;font-size:19px;font-weight:800;border-radius:12px;border:3px solid #0f172a;cursor:pointer;margin-top:10px;background:#fff;color:#111}button.yes{background:#0b5c4a;color:#fff}button.notsure{background:#facc15;color:#111}button.primary{background:#111;color:#fff}label{font-size:18px;font-weight:700}.qnum{font-size:15px;font-weight:800;color:#0b5c4a}.progress{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:10px 0}.bar{height:100%;background:#0b5c4a;width:0%}.result{border:4px solid #111;border-radius:16px;padding:16px}.result.red{background:#fef2f2;border-color:#b91c1c}.result.amber{background:#fffbeb;border-color:#b45309}.result.green{background:#f0fdf4;border-color:#166534}.warn{border:2px dashed #b91c1c;padding:12px;border-radius:12px;background:#fff;font-size:18px}.figrow{display:flex;gap:10px;overflow-x:auto;padding:8px 0}.figrow svg{flex:0 0 auto}.small{font-size:16px}.footer{border-top:3px solid #111;padding:14px 16px;background:#f8fafc}.footer h3{margin:0 0 6px;font-size:19px}.footer p{margin:4px 0;font-size:16px}
+body{font:18px system-ui,sans-serif;margin:0;background:#fff;color:#14213d;line-height:1.4}body.big{font-size:25px}
+#ban{background:#9b1c1c;color:#fff;padding:8px 12px;font-weight:700;position:sticky;top:0;z-index:5}
+main{padding:14px;max-width:640px;margin:auto}
+button{display:block;width:100%;min-height:56px;margin:8px 0;font:inherit;border:2px solid #14213d;border-radius:8px;background:#e8eef7;color:#14213d;padding:8px 12px;text-align:left}
+button:focus{outline:4px solid #f4a300}button:disabled{opacity:.4}
+.nav{display:flex;gap:8px}.nav button{flex:1;text-align:center}
+progress{width:100%;height:14px}
+.d{padding:16px;border-radius:8px;font-weight:800;font-size:1.5em;color:#fff}
 </style>
+<div id="ban">PENDING CLINICAL REVIEW. This is not a diagnosis.</div><main id="m"></main>
 <script>
-const CLINICAL_CONTENT = {
-  version: "0.1.0-PLACEHOLDER",
-  status: "PENDING CLINICAL REVIEW - NOT APPROVED FOR USE",
-  source_citation: "PLACEHOLDER - To be replaced by doctors with guideline name, edition, page, and date",
-  thresholds: {
-    red_flag_rule: "PLACEHOLDER - Any single red-flag YES = HOSPITAL NOW. Doctors to define exact list. NOT SURE on a red-flag question = HOSPITAL NOW (higher category).",
-    urgent_rule: "PLACEHOLDER - Doctors to define how many / which non-red-flag YES answers = CLINIC WITHIN 24 HOURS. Current placeholder: 1 YES = CLINIC. FLAGGED FOR DOCTOR DECISION.",
-    home_rule: "PLACEHOLDER - Doctors to define when HOME CARE is allowed",
-    time_limit_clinic: "FLAGGED FOR DOCTOR DECISION - 24 hours is PLACEHOLDER, not sourced. Doctor must confirm or replace.",
-    source_citation: "PLACEHOLDER - Doctors to cite guideline for thresholds"
-  },
-  questions: [
-    {id:"r1", text:"PLACEHOLDER QUESTION 1 - Is the person having very difficult breathing or unable to speak a full sentence?", is_red_flag:true, category:"breathing", source_citation:"PLACEHOLDER - Doctor to add citation"},
-    {id:"r2", text:"PLACEHOLDER QUESTION 2 - Is the person unconscious, very hard to wake, or not responding?", is_red_flag:true, category:"consciousness", source_citation:"PLACEHOLDER - Doctor to add citation"},
-    {id:"r3", text:"PLACEHOLDER QUESTION 3 - Is there heavy bleeding that will not stop with pressure?", is_red_flag:true, category:"bleeding", source_citation:"PLACEHOLDER - Doctor to add citation"},
-    {id:"r4", text:"PLACEHOLDER QUESTION 4 - Is there a new weakness on one side, face drooping, or sudden slurred speech?", is_red_flag:true, category:"neurological", source_citation:"PLACEHOLDER - Doctor to add citation"},
-    {id:"r5", text:"PLACEHOLDER QUESTION 5 - Is the person having a seizure / convulsion right now?", is_red_flag:true, category:"seizure", source_citation:"PLACEHOLDER - Doctor to add citation"},
-    {id:"q1", text:"PLACEHOLDER QUESTION 6 - Does the person have a fever / feel very hot?", is_red_flag:false, category:"general", source_citation:"PLACEHOLDER - Doctor to add citation"},
-    {id:"q2", text:"PLACEHOLDER QUESTION 7 - Has the person vomited many times or cannot keep fluids down? - FLAGGED: 'many times' has no number, doctor to define", is_red_flag:false, category:"general", source_citation:"PLACEHOLDER - Doctor to add citation"},
-    {id:"q3", text:"PLACEHOLDER QUESTION 8 - Is there pain that is getting worse and not settling?", is_red_flag:false, category:"pain", source_citation:"PLACEHOLDER - Doctor to add citation"},
-    {id:"q4", text:"PLACEHOLDER QUESTION 9 - Has the person not passed urine for many hours? - FLAGGED: 'many hours' has no number, doctor to define", is_red_flag:false, category:"general", source_citation:"PLACEHOLDER - Doctor to add citation"},
-    {id:"q5", text:"PLACEHOLDER QUESTION 10 - Is the person unable to eat, drink, or breastfeed as usual?", is_red_flag:false, category:"general", source_citation:"PLACEHOLDER - Doctor to add citation"}
-  ],
-  warning_signs_home: [
-    "PLACEHOLDER WARNING 1 - Doctor to list",
-    "PLACEHOLDER WARNING 2 - Doctor to list",
-    "PLACEHOLDER WARNING 3 - Doctor to list",
-    "PLACEHOLDER WARNING 4 - Doctor to list"
-  ],
-  home_care_general: "PLACEHOLDER - Doctors to write safe general home care advice. NO drug names. NO dosages.",
-  source_citation_home: "PLACEHOLDER - Doctor to add citation"
-};
-const STRINGS = {
-  en:{app:"TriageAI - Nigeria Edition",start:"Start Triage",restart:"Restart - Clear Answers",back:"Back",yes:"YES",no:"NO",notsure:"NOT SURE",summary:"What to tell the nurse",read_aloud:"Read Aloud",print:"Print / Save Summary",language:"Language"}
-};
-</script>
-</head>
-<body>
-<div class="wrap">
-<div class="top"><h1>TriageAI — Nigeria Edition</h1><p>Short yes / no questions. One clear next step.</p><span class="badge">PENDING CLINICAL REVIEW — NOT APPROVED</span></div>
-<div class="privacy">Your answers stay on this phone only. Nothing is transmitted, ever. Data never leaves the device. Results are cleared when you close the app.</div>
-<main class="main" id="app"></main>
-<div class="footer" id="footer">
-<h3>Sign-off — PENDING CLINICAL REVIEW</h3>
-<p><b>Content version:</b> <span id="fv">0.1.0-PLACEHOLDER</span></p>
-<p><b>Status:</b> PENDING CLINICAL REVIEW — NOT APPROVED FOR USE</p>
-<p><b>Reviewer name:</b> ________________________ [TO BE FILLED BY DOCTOR]</p>
-<p><b>Registration number:</b> ________________________ [TO BE FILLED BY DOCTOR]</p>
-<p><b>Reviewer 2 name:</b> ________________________ [TO BE FILLED BY DOCTOR]</p>
-<p><b>Registration number 2:</b> ________________________ [TO BE FILLED BY DOCTOR]</p>
-<p><b>Review date:</b> ________________________ [TO BE FILLED BY DOCTOR]</p>
-<p><b>This is not a diagnosis.</b> This tool does not act as a doctor. It only helps you decide where to seek care.</p>
-<p class="small">No diagnosis. No disease names as a conclusion. No drug names. No dosages.</p>
-</div>
-</div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="skin1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a22"/><stop offset="1" stop-color="#2e1a0e"/></linearGradient>
-<linearGradient id="skin2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4e2d"/><stop offset="1" stop-color="#3d2412"/></linearGradient>
-<linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5c4a"/><stop offset="1" stop-color="#07382e"/></linearGradient>
-<linearGradient id="cloth2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
-<linearGradient id="cloth3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
-</defs></svg>
-<script>
-let state = {lang:'en', started:false, idx:0, answers:{}, done:false, outcome:null, redFlagId:null, startedAt: Date.now()};
-try{
-  const doneRaw = sessionStorage.getItem('triageai_result_v1');
-  if(doneRaw){
-    state = JSON.parse(doneRaw);
-  } else {
-    const raw = localStorage.getItem('triageai_v1');
-    if(raw){
-      const saved = JSON.parse(raw);
-      const age = Date.now() - (saved.startedAt || 0);
-      const tooOld = !saved.startedAt || age > 24*60*60*1000;
-      const wasDone = saved.done === true;
-      if(tooOld || wasDone){ localStorage.removeItem('triageai_v1'); }
-      else { state = saved; if(state.started === undefined){ state.started = (state.idx > 0) || (Object.keys(state.answers||{}).length > 0); } }
-    }
-  }
-}catch(e){ try{localStorage.removeItem('triageai_v1');}catch(_){} try{sessionStorage.removeItem('triageai_result_v1');}catch(_){} }
-function save(){
-  try{
-    if(state.done){
-      localStorage.removeItem('triageai_v1');
-      sessionStorage.setItem('triageai_result_v1', JSON.stringify(state));
-      return;
-    }
-    if(!state.startedAt) state.startedAt = Date.now();
-    localStorage.setItem('triageai_v1', JSON.stringify(state));
-  }catch(e){}
-}
-function clearStored(){ try{localStorage.removeItem('triageai_v1');}catch(e){} try{sessionStorage.removeItem('triageai_result_v1');}catch(e){} }
-function t(k){ return (STRINGS[state.lang] && STRINGS[state.lang][k]) || STRINGS.en[k]; }
-function outcomeTitle(){
-  if(state.outcome==='hospital') return 'GO TO A HOSPITAL NOW';
-  if(state.outcome==='clinic') return 'ATTEND A CLINIC WITHIN 24 HOURS';
-  return 'CARE AT HOME';
-}
-function outcomeDesc(){
-  if(state.outcome==='hospital') return 'Do not wait. Go now. Take this summary with you.';
-  if(state.outcome==='clinic') return 'Go to a clinic within 24 hours. If any warning sign appears, go to hospital now.';
-  return 'Home care guidance is pending doctor sign-off.';
-}
-function figure(type){
-  const skin = type==='woman'||type==='pregnant' ? 'url(#skin2)' : 'url(#skin1)';
-  const cloth = type==='worker' ? 'url(#cloth3)' : type==='carer' ? 'url(#cloth2)' : 'url(#cloth)';
-  const belly = type==='pregnant' ? '<ellipse cx="60" cy="78" rx="16" ry="12" fill="'+skin+'" opacity="0.95"/>' : '';
-  const hair = '<circle cx="60" cy="28" r="17" fill="#111"/>';
-  const cane = type==='older' ? '<rect x="78" y="60" width="4" height="48" rx="2" fill="#111"/>' : '';
-  return '<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="'+type+' figure"><ellipse cx="60" cy="108" rx="38" ry="6" fill="#cbd5e1"/>'+hair+'<circle cx="60" cy="32" r="14" fill="'+skin+'"/><ellipse cx="56" cy="32" rx="2" ry="3" fill="#fff"/><ellipse cx="64" cy="32" rx="2" ry="3" fill="#fff"/><rect x="44" y="46" width="32" height="42" rx="12" fill="'+cloth+'"/>'+belly+'<rect x="38" y="52" width="10" height="38" rx="5" fill="'+skin+'"/><rect x="72" y="52" width="10" height="38" rx="5" fill="'+skin+'"/><rect x="46" y="88" width="11" height="22" rx="5" fill="#1f2937"/><rect x="63" y="88" width="11" height="22" rx="5" fill="#1f2937"/>'+cane+'</svg>';
-}
-function render(){
-  const app = document.getElementById('app');
-  document.getElementById('fv').textContent = CLINICAL_CONTENT.version;
-  if(!state.done){
-    if(!state.started){
-      app.innerHTML = '<div class="card"><div class="figrow">'+figure('woman')+figure('man')+figure('child')+figure('pregnant')+figure('older')+figure('worker')+'</div><h2 class="h2">Who needs help today?</h2><p class="p">This tool is for community health workers, carers and patients. It is <b>NOT</b> a doctor.</p><p class="small">English only. Other Nigerian languages will be added only after a signed translation.</p><button class="primary" onclick="start()">'+t('start')+'</button><p class="small">One question per screen. If any red-flag answer is YES or NOT SURE, we stop at once and tell you: Go to hospital now.</p></div>';
-      return;
-    }
-    const q = CLINICAL_CONTENT.questions[state.idx];
-    const pct = Math.round((state.idx / CLINICAL_CONTENT.questions.length)*100);
-    const notSureBtn = q.is_red_flag ? '<button class="notsure" onclick="answer(\'notsure\')">NOT SURE</button>' : '';
-    app.innerHTML = '<div class="card"><div class="qnum">Question '+(state.idx+1)+' of '+CLINICAL_CONTENT.questions.length+' - '+q.category+'</div><div class="progress"><div class="bar" style="width:'+pct+'%"></div></div><h2 class="h2">'+q.text+'</h2><p class="small">PLACEHOLDER - Doctors to confirm wording.</p><button class="yes" onclick="answer(\'yes\')">YES</button>'+notSureBtn+'<button onclick="answer(\'no\')">NO</button><button onclick="back()">Back</button><button onclick="restart()">'+t('restart')+'</button></div>';
-    return;
-  }
-  let cls='green', title=outcomeTitle(), desc=outcomeDesc();
-  if(state.outcome==='hospital'){ cls='red'; }
-  if(state.outcome==='clinic'){ cls='amber'; }
-  let list = '';
-  CLINICAL_CONTENT.questions.forEach(q=>{ if(state.answers[q.id]){ list += '<li><b>'+q.text+'</b> - Answer: '+(state.answers[q.id]==='notsure'?'NOT SURE':state.answers[q.id].toUpperCase())+'</li>'; } });
-  let warns = CLINICAL_CONTENT.warning_signs_home.map(w=>'<li>'+w+'</li>').join('');
-  const warnHtml = (state.outcome==='hospital') ? '' : '<div class="warn"><b>Warning signs - come back / go to hospital now if:</b><ul>'+warns+'</ul></div>';
-  app.innerHTML = '<div class="result '+cls+'"><h2 class="h2">'+title+'</h2><p class="p">'+desc+'</p>'+warnHtml+'</div><div class="card" style="margin-top:12px"><h2 class="h2">'+t('summary')+'</h2><p class="p" id="summaryText">TriageAI summary.</p><ul id="ansList">'+list+'</ul><p class="p">Outcome: '+title+'</p><p class="p" id="voiceMsg" aria-live="polite"></p><button class="primary" onclick="speak()">'+t('read_aloud')+'</button><button onclick="window.print()">'+t('print')+'</button><button onclick="restart()">'+t('restart')+'</button><p class="small">This result is kept only until this tab closes. Restart clears it.</p></div>';
-}
-function start(){ state.started=true; state.idx=0; state.answers={}; state.done=false; state.outcome=null; state.redFlagId=null; state.startedAt=Date.now(); save(); render(); }
-function back(){ if(state.idx>0){ state.idx--; delete state.answers[CLINICAL_CONTENT.questions[state.idx].id]; save(); render(); } else { state.answers={}; save(); render(); } }
-function restart(){ clearStored(); state={lang:'en', started:false, idx:0, answers:{}, done:false, outcome:null, redFlagId:null, startedAt: Date.now()}; clearStored(); render(); }
-function answer(v){
-  const q = CLINICAL_CONTENT.questions[state.idx];
-  state.answers[q.id]=v; save();
-  if(q.is_red_flag && (v==='yes' || v==='notsure')){ state.done=true; state.outcome='hospital'; state.redFlagId=q.id; save(); render(); return; }
-  if(state.idx+1 < CLINICAL_CONTENT.questions.length){ state.idx++; save(); render(); return; }
-  finish();
-}
-function finish(){
-  state.done=true;
-  const yesCount = Object.values(state.answers).filter(x=>x==='yes').length;
-  if(yesCount>=1){ state.outcome='clinic'; } else { state.outcome='home'; }
-  save(); render();
-}
-function speak(){
-  const title = outcomeTitle();
-  const desc = outcomeDesc();
-  const warns = CLINICAL_CONTENT.warning_signs_home.join('. ');
-  let ansText = '';
-  CLINICAL_CONTENT.questions.forEach(q=>{ if(state.answers[q.id]){ ansText += q.text + ' Answer: ' + state.answers[q.id] + '. '; } });
-  const warnsPart = (state.outcome==='hospital') ? '' : (' Warning signs: ' + warns + '.');
-  const full = 'Outcome: ' + title + '. ' + desc + warnsPart + ' Answered questions: ' + ansText;
-  const msgEl = document.getElementById('voiceMsg');
-  try{
-    if(!('speechSynthesis' in window)){ if(msgEl){ msgEl.textContent = 'Read aloud is not available on this phone, please read the summary aloud.'; } return; }
-    const voices = speechSynthesis.getVoices() || [];
-    const hasVoice = voices.length > 0;
-    if(!hasVoice){ if(msgEl){ msgEl.textContent = 'Read aloud is not available on this phone, please read the summary aloud.'; } return; }
-    const u=new SpeechSynthesisUtterance(full);
-    u.lang='en-NG';
-    const match = voices.find(v=>v.lang && v.lang.toLowerCase().indexOf('en')===0);
-    if(match) u.voice = match;
-    if(msgEl) msgEl.textContent = '';
-    speechSynthesis.speak(u);
-  }catch(e){ if(msgEl){ msgEl.textContent = 'Read aloud is not available on this phone, please read the summary aloud.'; } }
-}
-if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){ speechSynthesis.getVoices(); }; }
-render();
-</script>
-</body>
-</html>
+const V='0.2.0',K='zp_survey_v1',YN=['Yes','No','Not sure'];
+const SY=['Head','Eyes','Ears','Mouth and throat','Chest and breathing','Stomach and digestion','Skin','Bones and joints','Urination and private parts','Pregnancy','Mental health','Injury','Fever','Child under five'];
+const CH={inf:'Infectious diseases',end:'Endocrine and diabetes',men:'Mental health',nerv:'Nervous system',eye:'Eye',ear:'Ear',resp:'Respiratory',dig:'Digestive',skin:'Skin',msk:'Musculoskeletal',gu:'Genitourinary',preg:'Pregnancy and childbirth',inj:'Injury and poisoning'};
+const NET='Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.';
+const HOME='Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.';
+const NEV='Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait.';
+// id,name,lay name,chapter,system,ages,questions,red flags,tier (C=clinic today at 3+ yes)
+const R=[
+['C001','Malaria-pattern illness','Fever with chills','inf',12,'all',['Has the fever lasted more than a day?','Are there shaking chills or sweats?','Are there body aches or a headache?','Have you been in a mosquito area lately?'],['Is the person very sleepy, having fits, or yellow in the eyes?'],'C'],
+['C002','Chest infection','Chest infection','resp',4,'all',['Do you have a cough with phlegm?','Do you have a fever?','Does it hurt to breathe in deeply?','Do you feel tired and weak?'],['Are the lips or fingers blue, or is breathing very fast?'],'C'],
+['C003','Wheezing flare','Wheezing or tight chest','resp',4,'all',['Do you hear a whistling sound when breathing out?','Is the chest tight?','Is it worse at night or with dust or cold air?','Have you had wheezing before?'],['Can the person not speak a full sentence?'],'C'],
+['C004','Stomach upset','Vomiting and loose stools','dig',5,'all',['Have you had loose watery stools?','Have you been vomiting?','Did others who ate the same food get sick?','Do you have stomach cramps?'],['Is there blood in the stools, or no urine for 8 hours?'],'C'],
+['C005','Possible appendix-type pain','Belly pain that moves to the lower right','dig',5,'all',['Did the pain start near the belly button?','Has the pain moved to the lower right?','Is it worse when you cough or move?','Have you lost your appetite?'],['Is the belly hard, or is the pain getting worse very fast?'],'C'],
+['C006','High blood sugar pattern','Very thirsty and passing a lot of urine','end',8,'adult',['Are you very thirsty?','Are you passing much more urine than usual?','Are you losing weight without trying?','Do cuts heal slowly?'],['Is the breath fruity, or is the person drowsy or breathing fast?'],'C'],
+['C007','Urine infection','Burning when passing urine','gu',8,'all',['Does it burn when you pass urine?','Do you need to pass urine very often?','Is the urine cloudy or smelly?','Do you have lower belly pain?'],['Is there fever with back pain on one side?'],'C'],
+['C008','Migraine-pattern headache','Bad one-sided headache','nerv',0,'adult',['Is the headache on one side?','Does it throb?','Do light or noise make it worse?','Do you feel sick with it?'],['Is this the worst headache ever, or with a stiff neck or fever?'],'F'],
+['C009','Eye infection','Red sticky eye','eye',1,'all',['Is the eye red?','Is there sticky discharge?','Do the lids stick together after sleep?','Does the eye feel gritty?'],['Is there sudden loss of sight or severe eye pain?'],'F'],
+['C010','Ear infection','Earache','ear',2,'all',['Do you have ear pain?','Is there fluid from the ear?','Is hearing dulled?','Did a cold come first?'],['Is there swelling behind the ear or a stiff neck?'],'C'],
+['C011','Skin infection','Red, hot, painful skin','skin',6,'all',['Is the skin red and warm?','Is the area swollen and painful?','Is there pus?','Is the redness spreading?'],['Is there fever with red streaks spreading quickly?'],'C'],
+['C012','Back strain','Back pain after lifting','msk',7,'adult',['Did it start after lifting or bending?','Is it worse when you move?','Is it better with rest?','Is the pain only in the back?'],['Is there numbness in the legs, or no control of urine or stool?'],'F'],
+['C013','Low mood pattern','Feeling very low','men',10,'adult',['Have you felt low most days for 2 weeks?','Have you lost interest in things you enjoy?','Is your sleep or appetite changed?','Do you feel tired all the time?'],['Are you thinking of hurting yourself?'],'C'],
+['C014','Sprain or broken bone','Painful injured limb','inj',11,'all',['Is the injured part swollen?','Is it hard to use or put weight on?','Is it very tender at one spot?','Is there bruising?'],['Is the limb bent the wrong way, or is the skin broken with bone showing?'],'C'],
+['C015','Pregnancy warning pattern','Problem in pregnancy','preg',9,'all',['Is there pain low in the belly?','Is there a headache that will not go?','Are the face or hands swollen?','Has the baby moved less?'],['Is there bleeding, fits, or leaking water?'],'C'],
+['C016','Child with fever and fast breathing','Sick child with a fever','inf',13,'u5',['Has the child had fever more than a day?','Is the child breathing fast?','Is the child feeding or drinking poorly?','Is the child unusually sleepy or fussy?'],['Is the child floppy, having fits, or has a stiff neck?'],'C'],
+['C017','Throat infection','Sore throat','resp',3,'all',['Is the throat very sore?','Does swallowing hurt?','Do you have a fever?','Are the neck glands swollen?'],['Is it hard to swallow spit, or is the voice muffled?'],'F']];
+const mk=r=>({condition_id:r[0],name:r[1],lay_name:r[2],chapter:CH[r[3]],system:r[4],age_applicability:r[5],discriminating_questions:r[6],red_flags:r[7],tier:r[8],decision_thresholds:{hospital_now:'any red flag yes or not sure',clinic_today:r[8]=='C'?'3 or more yes':'not from symptoms alone',few_days:r[8]=='C'?'2 yes':'2 or more yes',care_at_home:'0 or 1 yes, with warning signs'},safety_netting:NET,home_care:HOME,never_say:NEV});
+const LIB=R.map(mk);
+const OUT=['GO TO HOSPITAL NOW','GO TO A CLINIC TODAY','SEE A CLINICIAN WITHIN A FEW DAYS','CARE AT HOME, with warning signs'];
+const COL=['#9b1c1c','#b45309','#1d4ed8','#166534'];
+const DO=['Go now. Do not wait and do not try home care first. Take someone with you if you can.','Go to a clinic today.','Book to see a clinician in the next few days.','Look after yourself at home.'];
+const S1=[
+{k:'alert',q:'Is the person awake, alert and breathing normally?',opts:YN,rf:'No'},
+{k:'bleed',q:'Is there severe bleeding that will not stop?',opts:YN,rf:'Yes'},
+{k:'chest',q:'Is there chest pain?',opts:YN,rf:'Yes'},
+{k:'breath',q:'Is it hard to breathe?',opts:YN,rf:'Yes'},
+{k:'weak',q:'Is there sudden weakness or confusion?',opts:YN,rf:'Yes'},
+{k:'age',q:'How old is the person?',opts:['Under 5','5 to 17','18 to 59','60 or older']},
+{k:'sex',q:'Is the person male or female?',opts:['Female','Male']},
+{k:'preg',q:'Is she pregnant?',opts:YN},
+{k:'dur',q:'How long has the problem lasted?',opts:['Less than a day','1 to 3 days','4 to 14 days','More than 2 weeks']}];
+const SV=['Was it easy to install?','Was it quick to reach the first question?','Was the first question clear?','Was the text easy to read?','Did it work without internet?','Were the questions about your problem?','Were the questions easy to understand?','Did it ask about the right part of the body?','Was the number of questions reasonable?','Was the language easy to understand?','Do you feel confident in the decision?','Was the wording of the decision clear?','Was the home care advice useful?','Were the warning signs clear?','Did you know what to do next?','Did it help you decide when to get care?','Did it reduce your worry?','Was the spoken summary useful?','Would you trust it for your family?','Overall, how would you rate it?'];
+const init0=()=>S1.filter(s=>s.k!='preg').concat([{k:'sys',t:'sys'}]);
+const fresh=(b,sv)=>({a:{},q:init0(),i:0,h:[],sys:-1,sv:sv||0,big:b||0});
+let st=fresh(),view='f',sx=0,sans={},taps=0;
+const ok=c=>c.age_applicability=='all'||(st.a.age=='Under 5')==(c.age_applicability=='u5');
+function steps(s){const L=LIB.filter(c=>c.system==s&&ok(c)),o=[];
+ L.forEach(c=>c.red_flags.forEach((q,j)=>o.push({k:'f:'+c.condition_id+j,q,rf:'Yes',opts:YN,c:1})));
+ L.forEach(c=>c.discriminating_questions.forEach((q,j)=>o.push({k:'q:'+c.condition_id+j,q,opts:YN,c:1})));
+ if(!L.length)o.push({k:'g0',q:'Is it getting worse quickly?',rf:'Yes',opts:YN,c:1},{k:'g1',q:'Is there severe pain you cannot bear?',rf:'Yes',opts:YN,c:1});
+ return o}
+function flagged(S){return S.q.some(s=>s.rf&&S.a[s.k]&&(S.a[s.k]==s.rf||S.a[s.k]=='Not sure'))}
+function decide(S){if(flagged(S))return{o:0,top:null};
+ let top=null,b=0;LIB.filter(c=>c.system==S.sys).forEach(c=>{const n=c.discriminating_questions.filter((x,j)=>S.a['q:'+c.condition_id+j]=='Yes').length;if(n>b){b=n;top=c}});
+ let o=b>=3?(top.tier=='C'?1:2):b==2?2:3;
+ if(S.sys>=0&&!LIB.some(c=>c.system==S.sys))o=2;
+ if(S.a.dur=='More than 2 weeks')o=Math.min(o,2);
+ if(S.a.age=='Under 5'&&b>=2)o=Math.min(o,1);
+ return{o,top:b>=2?top:null}}
+const save=()=>{try{localStorage.setItem('zp_session',JSON.stringify(st))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem('zp_session'))}catch(e){return null}};
+function sv_save(a){let r=[];try{r=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}r.push({app_version:V,timestamp:new Date().toISOString(),answers:a});localStorage.setItem(K,JSON.stringify(r))}
+function go(n){st.h.push(st.i);st.i=n}
+function ans(v){const s=st.q[st.i];st.a[s.k]=v;
+ if(s.k=='sex'){st.q=st.q.filter(x=>x.k!='preg');if(v=='Female')st.q.splice(st.i+1,0,S1[7])}
+ if(s.t=='sys'){st.q=st.q.filter(x=>!x.c&&x.t!='res');st.sys=+v;st.q.push(...steps(+v),{t:'res'})}
+ if(flagged(st)){let r=st.q.findIndex(x=>x.t=='res');if(r<0){st.q.push({t:'res'});r=st.q.length-1}go(r)}else go(st.i+1);
+ save();render()}
+function back(){if(st.h.length){st.i=st.h.pop();save();render()}}
+function big(){st.big=st.big?0:1;save();render()}
+function about(){view='a';render()}
+function tap(){if(++taps>=5){taps=0;const b=new Blob([localStorage.getItem(K)||'[]'],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='zp_survey_export.json';a.click()}}
+function sa(o){sans[sx+1]=o;if(++sx>=20){sv_save(sans);view='f'}render()}
+function speak(){if(!window.speechSynthesis)return;const d=decide(st);speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(OUT[d.o]+'. '+DO[d.o]+' '+NET))}
+function render(){const m=document.getElementById('m');let h='';
+ document.body.className=st.big?'big':'';
+ if(view=='a')h='<h2>About TriageAI</h2><p>TriageAI helps you choose where to get care. It does not say what illness you have. It is pending clinical review. Nothing leaves your phone.</p><button onclick="tap()">Version '+V+'</button><button onclick="view=\'f\';render()">Back</button>';
+ else if(view=='s')h='<progress value="'+(sx+1)+'" max="20"></progress><h2>'+(sx+1)+' of 20</h2><p>'+SV[sx]+'</p>'+['ADEQUATE','SATISFACTORY','EXCEEDS EXPECTATIONS','SKIP'].map(o=>'<button onclick="sa(\''+o+'\')">'+o+'</button>').join('')+'<button onclick="view=\'f\';render()">Not now</button>';
+ else{const s=st.q[st.i];
+  h='<div class="nav"><button onclick="back()" '+(st.h.length?'':'disabled')+'>Back</button><button onclick="big()">Text size</button><button onclick="about()">About</button></div><progress value="'+(st.i+1)+'" max="'+st.q.length+'"></progress>';
+  if(s.t=='sys')h+='<h2>Where is the problem?</h2>'+SY.map((n,i)=>'<button onclick="ans('+i+')">'+n+'</button>').join('');
+  else if(s.t=='res'){const d=decide(st),t=d.top,o=d.o;
+   h+='<div class="d" style="background:'+COL[o]+'">'+OUT[o]+'</div><h3>What to do</h3><p>'+DO[o]+'</p>'+(o>1?'<p>'+(t?t.home_care:HOME)+'</p>':'')+'<h3>What to watch for</h3><p>'+(t?t.safety_netting:NET)+'</p>'+(t?'<p>This could be linked to: '+t.lay_name+'. This is not a diagnosis.</p>':'')+'<button onclick="speak()">Read aloud</button>';
+   if(!st.sv)h+='<h3>Help us improve</h3><button onclick="st.sv=1;sx=0;sans={};view=\'s\';save();render()">Answer 20 quick questions</button><button onclick="st.sv=1;save();render()">Not now</button>';
+   h+='<button onclick="st=fresh(st.big,st.sv);save();render()">Start again</button>'}
+  else h+='<h2>'+s.q+'</h2>'+s.opts.map(o=>'<button onclick="ans(\''+o+'\')">'+o+'</button>').join('')}
+ m.innerHTML=h}
+if(typeof module!='undefined')module.exports={LIB,SY,S1,OUT,DO,NET,HOME,init0,steps,flagged,decide,save,load,sv_save,K,V,setSt:x=>{st=x},getSt:()=>st};
+else{st=load()||st;render()}
+</script></html>

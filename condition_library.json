@@ -1,0 +1,461 @@
+[
+ {
+  "condition_id": "C001",
+  "name": "Malaria-pattern illness",
+  "lay_name": "Fever with chills",
+  "chapter": "Infectious diseases",
+  "system": 12,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Has the fever lasted more than a day?",
+   "Are there shaking chills or sweats?",
+   "Are there body aches or a headache?",
+   "Have you been in a mosquito area lately?"
+  ],
+  "red_flags": [
+   "Is the person very sleepy, having fits, or yellow in the eyes?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C002",
+  "name": "Chest infection",
+  "lay_name": "Chest infection",
+  "chapter": "Respiratory",
+  "system": 4,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Do you have a cough with phlegm?",
+   "Do you have a fever?",
+   "Does it hurt to breathe in deeply?",
+   "Do you feel tired and weak?"
+  ],
+  "red_flags": [
+   "Are the lips or fingers blue, or is breathing very fast?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C003",
+  "name": "Wheezing flare",
+  "lay_name": "Wheezing or tight chest",
+  "chapter": "Respiratory",
+  "system": 4,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Do you hear a whistling sound when breathing out?",
+   "Is the chest tight?",
+   "Is it worse at night or with dust or cold air?",
+   "Have you had wheezing before?"
+  ],
+  "red_flags": [
+   "Can the person not speak a full sentence?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C004",
+  "name": "Stomach upset",
+  "lay_name": "Vomiting and loose stools",
+  "chapter": "Digestive",
+  "system": 5,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Have you had loose watery stools?",
+   "Have you been vomiting?",
+   "Did others who ate the same food get sick?",
+   "Do you have stomach cramps?"
+  ],
+  "red_flags": [
+   "Is there blood in the stools, or no urine for 8 hours?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C005",
+  "name": "Possible appendix-type pain",
+  "lay_name": "Belly pain that moves to the lower right",
+  "chapter": "Digestive",
+  "system": 5,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Did the pain start near the belly button?",
+   "Has the pain moved to the lower right?",
+   "Is it worse when you cough or move?",
+   "Have you lost your appetite?"
+  ],
+  "red_flags": [
+   "Is the belly hard, or is the pain getting worse very fast?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C006",
+  "name": "High blood sugar pattern",
+  "lay_name": "Very thirsty and passing a lot of urine",
+  "chapter": "Endocrine and diabetes",
+  "system": 8,
+  "age_applicability": "adult",
+  "discriminating_questions": [
+   "Are you very thirsty?",
+   "Are you passing much more urine than usual?",
+   "Are you losing weight without trying?",
+   "Do cuts heal slowly?"
+  ],
+  "red_flags": [
+   "Is the breath fruity, or is the person drowsy or breathing fast?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C007",
+  "name": "Urine infection",
+  "lay_name": "Burning when passing urine",
+  "chapter": "Genitourinary",
+  "system": 8,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Does it burn when you pass urine?",
+   "Do you need to pass urine very often?",
+   "Is the urine cloudy or smelly?",
+   "Do you have lower belly pain?"
+  ],
+  "red_flags": [
+   "Is there fever with back pain on one side?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C008",
+  "name": "Migraine-pattern headache",
+  "lay_name": "Bad one-sided headache",
+  "chapter": "Nervous system",
+  "system": 0,
+  "age_applicability": "adult",
+  "discriminating_questions": [
+   "Is the headache on one side?",
+   "Does it throb?",
+   "Do light or noise make it worse?",
+   "Do you feel sick with it?"
+  ],
+  "red_flags": [
+   "Is this the worst headache ever, or with a stiff neck or fever?"
+  ],
+  "tier": "F",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "not from symptoms alone",
+   "few_days": "2 or more yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C009",
+  "name": "Eye infection",
+  "lay_name": "Red sticky eye",
+  "chapter": "Eye",
+  "system": 1,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Is the eye red?",
+   "Is there sticky discharge?",
+   "Do the lids stick together after sleep?",
+   "Does the eye feel gritty?"
+  ],
+  "red_flags": [
+   "Is there sudden loss of sight or severe eye pain?"
+  ],
+  "tier": "F",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "not from symptoms alone",
+   "few_days": "2 or more yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C010",
+  "name": "Ear infection",
+  "lay_name": "Earache",
+  "chapter": "Ear",
+  "system": 2,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Do you have ear pain?",
+   "Is there fluid from the ear?",
+   "Is hearing dulled?",
+   "Did a cold come first?"
+  ],
+  "red_flags": [
+   "Is there swelling behind the ear or a stiff neck?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C011",
+  "name": "Skin infection",
+  "lay_name": "Red, hot, painful skin",
+  "chapter": "Skin",
+  "system": 6,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Is the skin red and warm?",
+   "Is the area swollen and painful?",
+   "Is there pus?",
+   "Is the redness spreading?"
+  ],
+  "red_flags": [
+   "Is there fever with red streaks spreading quickly?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C012",
+  "name": "Back strain",
+  "lay_name": "Back pain after lifting",
+  "chapter": "Musculoskeletal",
+  "system": 7,
+  "age_applicability": "adult",
+  "discriminating_questions": [
+   "Did it start after lifting or bending?",
+   "Is it worse when you move?",
+   "Is it better with rest?",
+   "Is the pain only in the back?"
+  ],
+  "red_flags": [
+   "Is there numbness in the legs, or no control of urine or stool?"
+  ],
+  "tier": "F",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "not from symptoms alone",
+   "few_days": "2 or more yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C013",
+  "name": "Low mood pattern",
+  "lay_name": "Feeling very low",
+  "chapter": "Mental health",
+  "system": 10,
+  "age_applicability": "adult",
+  "discriminating_questions": [
+   "Have you felt low most days for 2 weeks?",
+   "Have you lost interest in things you enjoy?",
+   "Is your sleep or appetite changed?",
+   "Do you feel tired all the time?"
+  ],
+  "red_flags": [
+   "Are you thinking of hurting yourself?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C014",
+  "name": "Sprain or broken bone",
+  "lay_name": "Painful injured limb",
+  "chapter": "Injury and poisoning",
+  "system": 11,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Is the injured part swollen?",
+   "Is it hard to use or put weight on?",
+   "Is it very tender at one spot?",
+   "Is there bruising?"
+  ],
+  "red_flags": [
+   "Is the limb bent the wrong way, or is the skin broken with bone showing?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C015",
+  "name": "Pregnancy warning pattern",
+  "lay_name": "Problem in pregnancy",
+  "chapter": "Pregnancy and childbirth",
+  "system": 9,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Is there pain low in the belly?",
+   "Is there a headache that will not go?",
+   "Are the face or hands swollen?",
+   "Has the baby moved less?"
+  ],
+  "red_flags": [
+   "Is there bleeding, fits, or leaking water?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C016",
+  "name": "Child with fever and fast breathing",
+  "lay_name": "Sick child with a fever",
+  "chapter": "Infectious diseases",
+  "system": 13,
+  "age_applicability": "u5",
+  "discriminating_questions": [
+   "Has the child had fever more than a day?",
+   "Is the child breathing fast?",
+   "Is the child feeding or drinking poorly?",
+   "Is the child unusually sleepy or fussy?"
+  ],
+  "red_flags": [
+   "Is the child floppy, having fits, or has a stiff neck?"
+  ],
+  "tier": "C",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "3 or more yes",
+   "few_days": "2 yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ },
+ {
+  "condition_id": "C017",
+  "name": "Throat infection",
+  "lay_name": "Sore throat",
+  "chapter": "Respiratory",
+  "system": 3,
+  "age_applicability": "all",
+  "discriminating_questions": [
+   "Is the throat very sore?",
+   "Does swallowing hurt?",
+   "Do you have a fever?",
+   "Are the neck glands swollen?"
+  ],
+  "red_flags": [
+   "Is it hard to swallow spit, or is the voice muffled?"
+  ],
+  "tier": "F",
+  "decision_thresholds": {
+   "hospital_now": "any red flag yes or not sure",
+   "clinic_today": "not from symptoms alone",
+   "few_days": "2 or more yes",
+   "care_at_home": "0 or 1 yes, with warning signs"
+  },
+  "safety_netting": "Go to hospital now if breathing gets hard, the person becomes very sleepy or confused, bleeding will not stop, or things get much worse. If you are worried, get help.",
+  "home_care": "Rest. Take small, regular sips of clean fluids. Keep warm or cool as feels right. Wash hands often. Eat light food if you can.",
+  "never_say": "Never say what the illness is as if it is certain. Never name a medicine or a dose. Never tell someone with a danger sign to wait."
+ }
+]

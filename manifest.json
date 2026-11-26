@@ -1,0 +1,9 @@
+{
+  "name": "TriageAI",
+  "short_name": "TriageAI",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0c10",
+  "theme_color": "#008080"
+}
